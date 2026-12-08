@@ -1,0 +1,245 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>StudentHub Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>🎓 StudentHub</h2>
+
+        <nav>
+            <a href="/" class="active">🏠 Dashboard</a>
+            <a href="/tasks">📝 My Tasks</a>
+            <a href="/timetable">📅 Timetable</a>
+            <a href="/assignments">📚 Assignments</a>
+            <a href="/exams">⏳ Exam Countdown</a>
+            <a href="/notes">📖 My Notes</a>
+            <a href="/calendar">🗓️ Calendar</a>
+        </nav>
+
+        <p class="sidebar-footer">Stay Focused. Stay Productive.</p>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your productivity overview.</p>
+            </div>
+
+            <div class="profile">
+                <span>👤 Student</span>
+            </div>
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+            <h2>Make Today Count! 🌟</h2>
+            <p>Organize your studies, complete your tasks and achieve your goals.</p>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>📝 Total Tasks</h3>
+                <h2>12</h2>
+                <p>Tasks added</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>✅ Completed Tasks</h3>
+                <h2>{{ completed_tasks }}</h2>
+                <p>Great progress!</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>📚 Assignments</h3>
+                <h2>4</h2>
+                <p>Pending assignments</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>📝 Total Tasks</h3>
+                <h2>{{ total_tasks }}</h2>
+                <p>Tasks added</p>
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Sections -->
+        <section class="content-grid">
+
+        <div class="content-card">
+            <h2>Today's Tasks</h2>
+
+            <form action="/add_task" method="POST">
+            <input
+            type="text"
+            name="title"
+            placeholder="Enter a new task..."
+            required
+            >
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+             <p>
+            📝 {{ task[1] }}
+
+            {% if task[2] == 0 %}
+                <a href="/complete_task/{{ task[0] }}">
+                    <button type="button">Complete</button>
+                </a>
+            {% else %}
+                <span>✅ Completed</span>
+            {% endif %}
+
+            <a href="/delete_task/{{ task[0] }}">
+                <button type="button">Delete</button>
+            </a>
+
+            </p>
+
+            {% else %}
+                <p>No tasks added yet.</p>
+            {% endfor %}
+
+        </div>
+            <button type="submit">Add Task</button>
+            </form>
+
+        </div>
+
+
+            <div class="content-card">
+                <h2>Upcoming Assignments</h2>
+
+                <form action="/add_assignment" method="POST">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter assignment name"
+                    required
+                >
+
+                <input
+                    type="date"
+                    name="due_date"
+                    required
+                >
+
+                <button type="submit">Add Assignment</button>
+
+            </form>
+
+            <div class="assignment-list">
+
+        {% for assignment in assignments %}
+
+            <p>
+                📚 {{ assignment[1] }}
+                <br>
+                📅 Due Date: {{ assignment[2] }}
+                <a href="/delete_assignment/{{ assignment[0] }}">
+                <button type="button">Delete</button>
+                </a>
+            </p>
+
+        {% else %}
+
+            <p>No assignments added yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+            </div>
+            <!-- Timetable Section -->
+<div class="content-card">
+    <h2>📅 My Timetable</h2>
+
+    <form action="/add_timetable" method="POST">
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Enter subject name"
+            required
+        >
+
+        <select name="day" required>
+            <option value="">Select Day</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+        </select>
+
+        <label>Start Time:</label>
+        <input type="time" name="start_time" placeholder="Start time (e.g. 10:00 AM)"  required>
+
+        <label>End Time:</label>
+        <input type="time" name="end_time" placeholder="End time (e.g. 11:00 AM)" required>
+
+        <button type="submit">Add to Timetable</button>
+
+    </form>
+    <div class="timetable-list">
+
+    {% for item in timetable %}
+        <p>
+            📚 Subject: {{ item[1] }}
+            <br>
+            📅 Day: {{ item[2] }}
+            <br>
+            🕒 Time: {{ item[3] }} - {{ item[4] }}
+            <br>
+
+            <a href="/delete_timetable/{{ item[0] }}">
+                <button type="button">Delete</button>
+            </a>
+        </p>
+
+    {% else %}
+        <p>No timetable entries added yet.</p>
+    {% endfor %}
+
+</div>
+</div>
+
+        </section>
+
+    </main>
+
+</div>
+```
+
+\</body> \</html>

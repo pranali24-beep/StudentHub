@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StudentHub{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 StudentHub</h2>
+            </div>
+
+            <nav>
+                <a href="/" class="nav-link active">🏠 Dashboard</a>
+                <a href="/tasks" class="nav-link">📝 My Tasks</a>
+                <a href="/timetable" class="nav-link">📅 Timetable</a>
+                <a href="/assignments" class="nav-link">📚 Assignments</a>
+                <a href="/exams" class="nav-link">⏳ Exam Countdown</a>
+                <a href="/notes" class="nav-link">📖 My Notes</a>
+                <a href="/calendar" class="nav-link">🗓️ Calendar</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Stay Focused. Stay Productive.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
