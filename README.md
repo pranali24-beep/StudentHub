@@ -15,6 +15,12 @@ It provides a centralized dashboard to manage daily tasks, assignments, timetabl
 - **Calendar:** Schedule and manage important events.
 - **Dashboard Search:** Search and filter dashboard sections.
 
+## 📸 Screenshots
+
+### StudentHub Dashboard
+
+![StudentHub Dashboard](screenshots/dashboard.png)
+
 ## 🛠️ Technologies Used
 
 ### Frontend
