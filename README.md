@@ -4,6 +4,8 @@ StudentHub is a web-based student productivity application designed to help stud
 
 It provides a centralized dashboard to manage daily tasks, assignments, timetables, exams, notes and calendar events.
 
+🌐 **Live Demo:** https://studenthub-3r4s.onrender.com
+
 ## ✨ Features
 
 - **Dashboard:** View an overview of academic activities.
