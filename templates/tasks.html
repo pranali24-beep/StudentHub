@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}My Tasks - StudentHub{% endblock %}
+
+{% block content %}
+
+<h1>📝 My Tasks</h1>
+
+<div class="content-card">
+    <h2>My Tasks</h2>
+
+    <form action="/add_task" method="POST">
+        <input type="text" name="title" placeholder="Enter a task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    {% for task in tasks %}
+        <div>
+            <span>{{ task[1] }}</span>
+
+            <a href="/complete_task/{{ task[0] }}">Complete</a>
+            <a href="/delete_task/{{ task[0] }}">Delete</a>
+        </div>
+    {% else %}
+        <p>No tasks added yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

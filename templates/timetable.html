@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Timetable - StudentHub{% endblock %}
+
+{% block content %}
+
+<h1>📅 My Timetable</h1>
+
+<div class="content-card">
+    <h2>Add Timetable Entry</h2>
+
+    <form action="/add_timetable" method="POST">
+        <input type="text" name="subject" placeholder="Enter subject" required>
+
+        <select name="day" required>
+            <option value="">Select day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+        </select>
+
+        <input type="time" name="start_time" required>
+        <input type="time" name="end_time" required>
+
+        <button type="submit">Add to Timetable</button>
+    </form>
+
+    <h2>My Schedule</h2>
+
+    {% for item in timetable %}
+        <div>
+            <strong>{{ item[1] }}</strong>
+            <span>{{ item[2] }}</span>
+            <span>{{ item[3] }} - {{ item[4] }}</span>
+
+            <a href="/delete_timetable/{{ item[0] }}">Delete</a>
+        </div>
+    {% else %}
+        <p>No timetable entries added yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

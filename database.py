@@ -29,7 +29,32 @@ def create_database():
             end_time TEXT NOT NULL
         )
     """)
-    
+    # Create Exams Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS exams (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            subject TEXT NOT NULL,
+            exam_date TEXT NOT NULL
+        )
+    """)  
+    # Create Notes Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS notes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL
+        )
+    """)  
+
+    # Create Events Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            event_date TEXT NOT NULL,
+            description TEXT
+        )
+    """)
 
     conn.commit()
     conn.close()
@@ -179,6 +204,121 @@ def delete_timetable(timetable_id):
     cursor.execute(
         "DELETE FROM timetable WHERE id = ?",
         (timetable_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+def add_exam(subject, exam_date):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "INSERT INTO exams (subject, exam_date) VALUES (?, ?)",
+        (subject, exam_date)
+    )
+
+    conn.commit()
+    conn.close()
+
+
+def get_exams():
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM exams ORDER BY exam_date ASC"
+    )
+
+    exams = cursor.fetchall()
+    conn.close()
+
+    return exams
+
+
+def delete_exam(exam_id):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM exams WHERE id = ?",
+        (exam_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+def add_note(title, content):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "INSERT INTO notes (title, content) VALUES (?, ?)",
+        (title, content)
+    )
+
+    conn.commit()
+    conn.close()
+
+
+def get_notes():
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM notes ORDER BY id DESC")
+
+    notes = cursor.fetchall()
+    conn.close()
+
+    return notes
+
+
+def delete_note(note_id):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM notes WHERE id = ?",
+        (note_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+def add_event(title, event_date, description):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "INSERT INTO events (title, event_date, description) VALUES (?, ?, ?)",
+        (title, event_date, description)
+    )
+
+    conn.commit()
+    conn.close()
+
+
+def get_events():
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM events ORDER BY event_date ASC"
+    )
+
+    events = cursor.fetchall()
+    conn.close()
+
+    return events
+
+
+def delete_event(event_id):
+    conn = sqlite3.connect("studenthub.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM events WHERE id = ?",
+        (event_id,)
     )
 
     conn.commit()

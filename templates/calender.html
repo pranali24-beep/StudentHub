@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar - StudentHub{% endblock %}
+
+{% block content %}
+
+<h1>🗓️ My Calendar</h1>
+
+<div class="content-card">
+    <h2>Add Calendar Event</h2>
+
+    <form action="/add_event" method="POST">
+        <input type="text" name="title" placeholder="Event title" required>
+
+        <input type="date" name="event_date" required>
+
+        <textarea name="description" placeholder="Event description"></textarea>
+
+        <button type="submit">Add Event</button>
+    </form>
+
+    <h2>My Events</h2>
+
+    {% for event in events %}
+        <div>
+            <h3>{{ event[1] }}</h3>
+            <p>Date: {{ event[2] }}</p>
+            <p>{{ event[3] }}</p>
+
+            <a href="/delete_event/{{ event[0] }}">Delete</a>
+        </div>
+    {% else %}
+        <p>No calendar events added yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

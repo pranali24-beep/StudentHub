@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Countdown - StudentHub{% endblock %}
+
+{% block content %}
+
+<h1>⏳ Exam Countdown</h1>
+
+<div class="content-card">
+    <h2>Add an Exam</h2>
+
+    <form action="/add_exam" method="POST">
+        <input type="text" name="subject" placeholder="Enter subject name" required>
+
+        <input type="date" name="exam_date" required>
+
+        <button type="submit">Add Exam</button>
+    </form>
+
+    <h2>Upcoming Exams</h2>
+
+    {% for exam in exams %}
+        <div>
+            <strong>{{ exam.subject }}</strong>
+            <span>Exam Date: {{ exam.exam_date }}</span>
+            <span>
+                {% if exam.days_left > 0 %}
+                    {{ exam.days_left }} days left
+                {% elif exam.days_left == 0 %}
+                    Exam is today!
+                {% else %}
+                    Exam has passed
+                {% endif %}
+            </span>
+
+            <a href="/delete_exam/{{ exam.id }}">Delete</a>
+        </div>
+    {% else %}
+        <p>No exams added yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}My Notes - StudentHub{% endblock %}
+
+{% block content %}
+
+<h1>📖 My Notes</h1>
+
+<div class="content-card">
+    <h2>Create a Note</h2>
+
+    <form action="/add_note" method="POST">
+        <input type="text" name="title" placeholder="Note title" required>
+
+        <textarea name="content" placeholder="Write your notes here..." required></textarea>
+
+        <button type="submit">Save Note</button>
+    </form>
+
+    <h2>Saved Notes</h2>
+
+    {% for note in notes %}
+        <div>
+            <h3>{{ note[1] }}</h3>
+            <p>{{ note[2] }}</p>
+
+            <a href="/delete_note/{{ note[0] }}">Delete</a>
+        </div>
+    {% else %}
+        <p>No notes saved yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
